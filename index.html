@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>100 Ways to Wealth - 富人之路</title>
+  <meta name="description" content="成为富人的最简单的100个方法 + 海外网友通过eaco成为富人的最简单的100个方法 - 6种语言">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Sans+Arabic:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS Reset & Variables ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #FFD700;
+      --primary-dark: #DAA520;
+      --primary-light: #FFE55C;
+      --accent: #2D8B5C;
+      --bg: #0A0E1A;
+      --bg-card: #131829;
+      --bg-card-hover: #1A2138;
+      --bg-header: rgba(10, 14, 26, 0.95);
+      --text: #E8E8E8;
+      --text-muted: #8892A6;
+      --text-bright: #FFFFFF;
+      --border: rgba(255, 215, 0, 0.15);
+      --border-hover: rgba(255, 215, 0, 0.4);
+      --shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      --shadow-glow: 0 0 30px rgba(255, 215, 0, 0.15);
+      --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      --gradient-green: linear-gradient(135deg, #2D8B5C 0%, #1A5C3A 100%);
+      --gradient-dark: linear-gradient(135deg, #0A0E1A 0%, #131829 100%);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --max-width: 1200px;
+      --eaco-color: #00D4AA;
+      --eaco-glow: 0 0 30px rgba(0, 212, 170, 0.2);
+    }
+
+    [data-theme="light"] {
+      --bg: #F5F5F0;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F0F0E8;
+      --bg-header: rgba(255, 255, 255, 0.95);
+      --text: #1A1A2E;
+      --text-muted: #6C757D;
+      --text-bright: #000000;
+      --border: rgba(0, 0, 0, 0.1);
+      --border-hover: rgba(218, 165, 32, 0.5);
+      --shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+      --shadow-glow: 0 0 30px rgba(218, 165, 32, 0.1);
+      --gradient-dark: linear-gradient(135deg, #F5F5F0 0%, #FFFFFF 100%);
+    }
+
+    /* RTL support */
+    [dir="rtl"] {
+      text-align: right;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', 'Noto Sans Arabic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+
+    [dir="rtl"] body { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; }
+
+    /* ===== Background Animation ===== */
+    .bg-anim {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bg-anim::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(0, 212, 170, 0.05) 0%, transparent 50%),
+                  radial-gradient(circle at 50% 50%, rgba(45, 139, 92, 0.03) 0%, transparent 60%);
+      animation: bgFloat 20s ease-in-out infinite;
+    }
+    @keyframes bgFloat {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-5%, -5%) rotate(2deg); }
+    }
+
+    /* ===== Header ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      font-size: 1.8rem;
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .logo-text {
+      font-weight: 900;
+      font-size: 1.3rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      position: relative;
+    }
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .lang-btn:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-glow);
+    }
+    .lang-dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: var(--transition);
+      z-index: 200;
+    }
+    [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+    .lang-dropdown.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .lang-option {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .lang-option:hover { background: var(--bg-card-hover); }
+    .lang-option.active {
+      background: var(--gradient-gold);
+      color: #000;
+      font-weight: 700;
+    }
+    .lang-flag { font-size: 1.2rem; }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: var(--transition);
+    }
+    .theme-toggle:hover { border-color: var(--border-hover); }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .hero-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--eaco-color);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== Theme Tabs ===== */
+    .theme-tabs {
+      max-width: var(--max-width);
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .theme-tab {
+      flex: 1;
+      min-width: 280px;
+      max-width: 500px;
+      padding: 1.5rem 2rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .theme-tab:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+    .theme-tab.active {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-glow);
+    }
+    .theme-tab.eaco.active {
+      border-color: var(--eaco-color);
+      box-shadow: var(--eaco-glow);
+    }
+    .theme-tab-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .theme-tab-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      margin-bottom: 0.3rem;
+    }
+    .theme-tab-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .theme-tab-badge {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: var(--gradient-gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+    }
+    [dir="rtl"] .theme-tab-badge { right: auto; left: 0.75rem; }
+    .theme-tab.eaco .theme-tab-badge {
+      background: linear-gradient(135deg, var(--eaco-color), #008F6B);
+      color: #000;
+    }
+
+    /* ===== Search & Filter Bar ===== */
+    .toolbar {
+      max-width: var(--max-width);
+      margin: 2rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: var(--transition);
+    }
+    [dir="rtl"] .search-input { padding: 0.8rem 3rem 0.8rem 1rem; }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-glow);
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+    [dir="rtl"] .search-icon { left: auto; right: 1rem; }
+
+    .filter-chips {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--border-hover); color: var(--text); }
+    .chip.active {
+      background: var(--gradient-gold);
+      color: #000;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .eaco-section .chip.active {
+      background: linear-gradient(135deg, var(--eaco-color), #008F6B);
+    }
+
+    /* ===== Methods Grid ===== */
+    .methods-container {
+      max-width: var(--max-width);
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .methods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.2rem;
+    }
+    @media (max-width: 480px) {
+      .methods-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .method-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--gradient-gold);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .eaco-section .method-card::before {
+      background: linear-gradient(135deg, var(--eaco-color), #008F6B);
+    }
+    .method-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .method-card:hover::before { opacity: 1; }
+
+    .method-card.expanded {
+      grid-column: 1 / -1;
+    }
+
+    .method-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .method-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .method-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+      letter-spacing: 1px;
+    }
+    .method-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-bright);
+      line-height: 1.35;
+    }
+    .method-category-tag {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(255, 215, 0, 0.1);
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .eaco-section .method-category-tag {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--eaco-color);
+    }
+
+    .method-desc {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .method-card.expanded .method-desc {
+      max-height: 500px;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .method-expand-hint {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .method-card.expanded .method-expand-hint { display: none; }
+
+    .method-actions {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .method-card.expanded .method-actions {
+      max-height: 100px;
+      margin-top: 1rem;
+    }
+    .method-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+      margin-right: 0.5rem;
+    }
+    [dir="rtl"] .method-action-btn { margin-right: 0; margin-left: 0.5rem; }
+    .method-action-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-bright);
+    }
+    .method-action-btn.copied {
+      background: var(--gradient-green);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* ===== Eaco Info Banner ===== */
+    .eaco-banner {
+      max-width: var(--max-width);
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .eaco-banner-inner {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .eaco-banner-icon {
+      font-size: 2.5rem;
+      flex-shrink: 0;
+    }
+    .eaco-banner-content { flex: 1; min-width: 200px; }
+    .eaco-banner-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--eaco-color);
+      margin-bottom: 0.3rem;
+    }
+    .eaco-banner-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .eaco-banner-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+    .eaco-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--eaco-color);
+      font-size: 0.75rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .eaco-link:hover {
+      background: rgba(0, 212, 170, 0.2);
+      border-color: rgba(0, 212, 170, 0.3);
+    }
+    .eaco-ca {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 0.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .eaco-ca:hover { color: var(--eaco-color); }
+
+    /* ===== No Results ===== */
+    .no-results {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+    }
+    .no-results-icon { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+    /* ===== Footer ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .footer a:hover { color: var(--primary); }
+    .footer-disclaimer {
+      max-width: 600px;
+      margin: 1rem auto 0;
+      font-size: 0.72rem;
+      opacity: 0.7;
+      line-height: 1.6;
+    }
+
+    /* ===== Scroll to Top ===== */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-gold);
+      color: #000;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      z-index: 90;
+    }
+    [dir="rtl"] .scroll-top { right: auto; left: 2rem; }
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .scroll-top:hover { transform: scale(1.1); }
+
+    /* ===== Loading ===== */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    /* ===== Animations ===== */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .method-card { animation: fadeInUp 0.4s ease forwards; }
+
+    /* Progress indicator */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--gradient-gold);
+      z-index: 999;
+      transition: width 0.1s ease;
+      width: 0;
+    }
+
+    /* Count display */
+    .results-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .results-count strong { color: var(--text-bright); }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      .header-inner { padding: 0.6rem 1rem; }
+      .logo-text { font-size: 1.1rem; }
+      .hero { padding: 2rem 1rem 1rem; }
+      .theme-tab { min-width: 100%; }
+      .header-actions { gap: 0.5rem; }
+      .lang-btn { font-size: 0.8rem; padding: 0.4rem 0.7rem; }
+      .scroll-top { bottom: 1rem; right: 1rem; width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-anim"></div>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo" onclick="scrollToTop()">
+        <span class="logo-icon">💰</span>
+        <span class="logo-text" id="logoText">100WaysToWealth</span>
+      </div>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" onclick="toggleLangDropdown()" id="langBtn">
+            <span class="lang-flag" id="langFlag">🇨🇳</span>
+            <span id="langName">中文</span>
+            <span>▾</span>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option active" data-lang="zh" onclick="switchLang('zh')">
+              <span class="lang-flag">🇨🇳</span><span>中文</span>
+            </div>
+            <div class="lang-option" data-lang="en" onclick="switchLang('en')">
+              <span class="lang-flag">🇬🇧</span><span>English</span>
+            </div>
+            <div class="lang-option" data-lang="es" onclick="switchLang('es')">
+              <span class="lang-flag">🇪🇸</span><span>Español</span>
+            </div>
+            <div class="lang-option" data-lang="fr" onclick="switchLang('fr')">
+              <span class="lang-flag">🇫🇷</span><span>Français</span>
+            </div>
+            <div class="lang-option" data-lang="ar" onclick="switchLang('ar')">
+              <span class="lang-flag">🇸🇦</span><span>العربية</span>
+            </div>
+            <div class="lang-option" data-lang="ru" onclick="switchLang('ru')">
+              <span class="lang-flag">🇷🇺</span><span>Русский</span>
+            </div>
+          </div>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle" title="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      <span id="heroBadge">6 Languages · 200 Methods · 100% Free</span>
+    </div>
+    <h1 id="heroTitle">成为富人的最简单的100个方法</h1>
+    <p id="heroSubtitle">从思维到行动，从传统理财到Web3加密货币，200个经过验证的方法助你踏上财富自由之路</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">200</div>
+        <div class="hero-stat-label" id="statMethods">Methods</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">6</div>
+        <div class="hero-stat-label" id="statLanguages">Languages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">2</div>
+        <div class="hero-stat-label" id="statThemes">Themes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theme Tabs -->
+  <div class="theme-tabs">
+    <div class="theme-tab active" id="tabGeneral" onclick="switchTheme('general')">
+      <div class="theme-tab-badge">100</div>
+      <div class="theme-tab-icon">💰</div>
+      <div class="theme-tab-title" id="tabGeneralTitle">通用致富100法</div>
+      <div class="theme-tab-desc" id="tabGeneralDesc">思维 · 储蓄 · 投资 · 创业 · 被动收入</div>
+    </div>
+    <div class="theme-tab eaco" id="tabEaco" onclick="switchTheme('eaco')">
+      <div class="theme-tab-badge">100</div>
+      <div class="theme-tab-icon">🌍</div>
+      <div class="theme-tab-title" id="tabEacoTitle">eaco致富100法</div>
+      <div class="theme-tab-desc" id="tabEacoDesc">AI · RWA · WEB3 · DeFi · 社区生态</div>
+    </div>
+  </div>
+
+  <!-- Eaco Banner (hidden by default) -->
+  <div class="eaco-banner" id="eacoBanner" style="display:none;">
+    <div class="eaco-banner-inner">
+      <div class="eaco-banner-icon">🌍</div>
+      <div class="eaco-banner-content">
+        <div class="eaco-banner-title">Earth's Best Coin (eaco)</div>
+        <div class="eaco-banner-text" id="eacoBannerText">Earth's best AI + RWA + WEB3 coin — 结合人工智能、真实世界资产和Web3技术的下一代加密货币</div>
+        <div class="eaco-banner-links">
+          <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener" class="eaco-link">🌐 <span id="eacoOfficialLink">官方网站</span></a>
+          <a href="javascript:void(0)" onclick="copyCA()" class="eaco-link">📋 <span id="eacoCopyCA">复制合约地址</span></a>
+        </div>
+        <div class="eaco-ca" id="eacoCA" onclick="copyCA()">CA: DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索方法..." oninput="handleSearch()">
+    </div>
+    <div class="filter-chips" id="filterChips"></div>
+  </div>
+
+  <!-- Methods Container -->
+  <div class="methods-container">
+    <div class="results-count" id="resultsCount"></div>
+    <div class="methods-grid" id="methodsGrid">
+      <div class="loading" id="loading">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">加载中...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="javascript:void(0)" onclick="switchTheme('general')" id="footerLink1">通用致富100法</a>
+      <a href="javascript:void(0)" onclick="switchTheme('eaco')" id="footerLink2">eaco致富100法</a>
+      <a href="https://ucoingroup.github.io/earths-best-coin/" target="_blank" rel="noopener" id="footerLink3">eaco官网</a>
+    </div>
+    <div class="footer-disclaimer" id="footerDisclaimer">
+      本网站内容仅供教育和参考目的，不构成任何投资建议。加密货币投资具有高风险，请充分了解风险后谨慎决策。过往表现不代表未来收益。
+    </div>
+    <p style="margin-top:1rem;opacity:0.5;">© 2025 100WaysToWealth · Made with 💰</p>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()">↑</button>
+
+  <!-- Data file -->
+  <script src="data.js"></script>
+
+  <!-- App logic -->
+  <script>
+    // ===== State =====
+    let currentLang = 'zh';
+    let currentTheme = 'general';
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let expandedCardId = null;
+
+    // ===== UI Translations =====
+    const UI = {
+      zh: {
+        logo: '100WaysToWealth',
+        badge: '6种语言 · 200个方法 · 完全免费',
+        title: '成为富人的最简单的100个方法',
+        subtitle: '从思维到行动，从传统理财到Web3加密货币，200个经过验证的方法助你踏上财富自由之路',
+        statMethods: '个方法', statLanguages: '种语言', statThemes: '个主题',
+        tabGeneral: '通用致富100法', tabGeneralDesc: '思维 · 储蓄 · 投资 · 创业 · 被动收入',
+        tabEaco: 'eaco致富100法', tabEacoDesc: 'AI · RWA · WEB3 · DeFi · 社区生态',
+        search: '搜索方法...', all: '全部',
+        loading: '加载中...', noResults: '未找到匹配的方法', noResultsDesc: '试试其他关键词或分类',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — 结合人工智能、真实世界资产和Web3技术的下一代加密货币",
+        eacoOfficial: '官方网站', eacoCopyCA: '复制合约地址',
+        copied: '已复制！', expandHint: '点击查看详情',
+        footerLink1: '通用致富100法', footerLink2: 'eaco致富100法', footerLink3: 'eaco官网',
+        footerDisclaimer: '本网站内容仅供教育和参考目的，不构成任何投资建议。加密货币投资具有高风险，请充分了解风险后谨慎决策。过往表现不代表未来收益。',
+        resultsFound: '找到', resultsUnit: '个方法',
+        cat_general: { all:'全部', mindset:'思维习惯', saving:'储蓄理财', investing:'投资增值', realestate:'房地产', entrepreneurship:'创业经商', career:'职场收入', education:'教育提升', passive:'被动收入' },
+        cat_eaco: { all:'全部', basics:'基础认知', buying:'购买持有', trading:'交易变现', community:'社区生态', defi:'Web3/DeFi', rwa_ai:'RWA/AI赋能', strategy:'长期策略', risk:'风险管理' }
+      },
+      en: {
+        logo: '100WaysToWealth',
+        badge: '6 Languages · 200 Methods · 100% Free',
+        title: '100 Simplest Ways to Become Rich',
+        subtitle: 'From mindset to action, from traditional finance to Web3 crypto — 200 proven methods on your path to financial freedom',
+        statMethods: 'Methods', statLanguages: 'Languages', statThemes: 'Themes',
+        tabGeneral: '100 General Wealth Methods', tabGeneralDesc: 'Mindset · Saving · Investing · Business · Passive Income',
+        tabEaco: '100 Ways with eaco', tabEacoDesc: 'AI · RWA · WEB3 · DeFi · Community',
+        search: 'Search methods...', all: 'All',
+        loading: 'Loading...', noResults: 'No matching methods found', noResultsDesc: 'Try different keywords or categories',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — A next-generation cryptocurrency combining AI, real-world assets, and Web3 technology",
+        eacoOfficial: 'Official Website', eacoCopyCA: 'Copy Contract Address',
+        copied: 'Copied!', expandHint: 'Click to view details',
+        footerLink1: '100 General Wealth Methods', footerLink2: '100 Ways with eaco', footerLink3: 'eaco Website',
+        footerDisclaimer: 'This website is for educational and reference purposes only and does not constitute investment advice. Cryptocurrency investments carry high risks. Please fully understand the risks before making decisions. Past performance does not guarantee future results.',
+        resultsFound: 'Found', resultsUnit: 'methods',
+        cat_general: { all:'All', mindset:'Mindset', saving:'Saving', investing:'Investing', realestate:'Real Estate', entrepreneurship:'Business', career:'Career', education:'Education', passive:'Passive Income' },
+        cat_eaco: { all:'All', basics:'Basics', buying:'Buy & Hold', trading:'Trading', community:'Community', defi:'Web3/DeFi', rwa_ai:'RWA/AI', strategy:'Strategy', risk:'Risk Mgmt' }
+      },
+      es: {
+        logo: '100WaysToWealth',
+        badge: '6 Idiomas · 200 Métodos · 100% Gratis',
+        title: '100 Formas Más Simples de Hacerse Rico',
+        subtitle: 'De la mentalidad a la acción, de las finanzas tradicionales a Web3 — 200 métodos probados hacia la libertad financiera',
+        statMethods: 'Métodos', statLanguages: 'Idiomas', statThemes: 'Temas',
+        tabGeneral: '100 Métodos Generales', tabGeneralDesc: 'Mentalidad · Ahorro · Inversión · Negocios · Ingresos Pasivos',
+        tabEaco: '100 Formas con eaco', tabEacoDesc: 'AI · RWA · WEB3 · DeFi · Comunidad',
+        search: 'Buscar métodos...', all: 'Todos',
+        loading: 'Cargando...', noResults: 'No se encontraron métodos', noResultsDesc: 'Prueba con otras palabras clave',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — Una criptomoneda de próxima generación que combina IA, activos del mundo real y tecnología Web3",
+        eacoOfficial: 'Sitio Oficial', eacoCopyCA: 'Copiar Dirección del Contrato',
+        copied: '¡Copiado!', expandHint: 'Haga clic para ver detalles',
+        footerLink1: '100 Métodos Generales', footerLink2: '100 Formas con eaco', footerLink3: 'Sitio de eaco',
+        footerDisclaimer: 'Este sitio web es solo para fines educativos y de referencia, y no constituye asesoramiento de inversión. Las inversiones en criptomonedas conllevan altos riesgos. Comprenda completamente los riesgos antes de tomar decisiones.',
+        resultsFound: 'Encontrados', resultsUnit: 'métodos',
+        cat_general: { all:'Todos', mindset:'Mentalidad', saving:'Ahorro', investing:'Inversión', realestate:'Bienes Raíces', entrepreneurship:'Negocios', career:'Carrera', education:'Educación', passive:'Ingresos Pasivos' },
+        cat_eaco: { all:'Todos', basics:'Conceptos', buying:'Comprar', trading:'Trading', community:'Comunidad', defi:'Web3/DeFi', rwa_ai:'RWA/IA', strategy:'Estrategia', risk:'Gestión de Riesgo' }
+      },
+      fr: {
+        logo: '100WaysToWealth',
+        badge: '6 Langues · 200 Méthodes · 100% Gratuit',
+        title: '100 Façons les Plus Simples de Devenir Riche',
+        subtitle: 'De la mentalité à l\'action, de la finance traditionnelle à Web3 — 200 méthodes éprouvées vers la liberté financière',
+        statMethods: 'Méthodes', statLanguages: 'Langues', statThemes: 'Thèmes',
+        tabGeneral: '100 Méthodes Générales', tabGeneralDesc: 'Mentalité · Épargne · Investissement · Business · Revenus Passifs',
+        tabEaco: '100 Façons avec eaco', tabEacoDesc: 'IA · RWA · WEB3 · DeFi · Communauté',
+        search: 'Rechercher...', all: 'Tous',
+        loading: 'Chargement...', noResults: 'Aucune méthode trouvée', noResultsDesc: 'Essayez d\'autres mots-clés',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — Une cryptomonnaie de nouvelle génération combinant IA, actifs du monde réel et technologie Web3",
+        eacoOfficial: 'Site Officiel', eacoCopyCA: 'Copier l\'Adresse du Contrat',
+        copied: 'Copié !', expandHint: 'Cliquez pour voir les détails',
+        footerLink1: '100 Méthodes Générales', footerLink2: '100 Façons avec eaco', footerLink3: 'Site eaco',
+        footerDisclaimer: 'Ce site est à des fins éducatives et de référence uniquement et ne constitue pas un conseil en investissement. Les investissements en cryptomonnaies comportent des risques élevés. Comprenez pleinement les risques avant de décider.',
+        resultsFound: 'Trouvés', resultsUnit: 'méthodes',
+        cat_general: { all:'Tous', mindset:'Mentalité', saving:'Épargne', investing:'Investissement', realestate:'Immobilier', entrepreneurship:'Business', career:'Carrière', education:'Éducation', passive:'Revenus Passifs' },
+        cat_eaco: { all:'Tous', basics:'Bases', buying:'Acheter', trading:'Trading', community:'Communauté', defi:'Web3/DeFi', rwa_ai:'RWA/IA', strategy:'Stratégie', risk:'Gestion des Risques' }
+      },
+      ar: {
+        logo: '100WaysToWealth',
+        badge: '6 لغات · 200 طريقة · مجاني 100%',
+        title: 'أبسط 100 طريقة لتصبح ثريًا',
+        subtitle: 'من العقلية إلى العمل، من التمويل التقليدي إلى Web3 — 200 طريقة مجربة نحو الحرية المالية',
+        statMethods: 'طرق', statLanguages: 'لغات', statThemes: 'مواضيع',
+        tabGeneral: '100 طريقة عامة للثروة', tabGeneralDesc: 'العقلية · الادخار · الاستثمار · الأعمال · الدخل السلبي',
+        tabEaco: '100 طريقة مع eaco', tabEacoDesc: 'ذكاء اصطناعي · RWA · WEB3 · DeFi · المجتمع',
+        search: 'ابحث عن طرق...', all: 'الكل',
+        loading: 'جار التحميل...', noResults: 'لم يتم العثور على طرق', noResultsDesc: 'جرب كلمات رئيسية أخرى',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — عملة مشفرة من الجيل الجديد تجمع بين الذكاء الاصطناعي والأصول العالمية الحقيقية وتقنية Web3",
+        eacoOfficial: 'الموقع الرسمي', eacoCopyCA: 'نسخ عنوان العقد',
+        copied: 'تم النسخ!', expandHint: 'انقر لعرض التفاصيل',
+        footerLink1: '100 طريقة عامة', footerLink2: '100 طريقة مع eaco', footerLink3: 'موقع eaco',
+        footerDisclaimer: 'هذا الموقع لأغراض تعليمية ومرجعية فقط ولا يشكل نصيحة استثمارية. الاستثمار في العملات المشفرة ينطوي على مخاطر عالية. يرجى فهم المخاطر بالكامل قبل اتخاذ القرارات.',
+        resultsFound: 'تم العثور على', resultsUnit: 'طرق',
+        cat_general: { all:'الكل', mindset:'العقلية', saving:'الادخار', investing:'الاستثمار', realestate:'العقارات', entrepreneurship:'الأعمال', career:'المسار المهني', education:'التعليم', passive:'الدخل السلبي' },
+        cat_eaco: { all:'الكل', basics:'الأساسيات', buying:'الشراء', trading:'التداول', community:'المجتمع', defi:'Web3/DeFi', rwa_ai:'RWA/ذكاء اصطناعي', strategy:'الاستراتيجية', risk:'إدارة المخاطر' }
+      },
+      ru: {
+        logo: '100WaysToWealth',
+        badge: '6 Языков · 200 Методов · 100% Бесплатно',
+        title: '100 Самых Простых Способов Стать Богатым',
+        subtitle: 'От мышления к действию, от традиционных финансов к Web3 — 200 проверенных методов на пути к финансовой свободе',
+        statMethods: 'Методов', statLanguages: 'Языков', statThemes: 'Тем',
+        tabGeneral: '100 Общих Методов', tabGeneralDesc: 'Мышление · Сбережения · Инвестиции · Бизнес · Пассивный Доход',
+        tabEaco: '100 Способов с eaco', tabEacoDesc: 'ИИ · RWA · WEB3 · DeFi · Сообщество',
+        search: 'Поиск методов...', all: 'Все',
+        loading: 'Загрузка...', noResults: 'Методы не найдены', noResultsDesc: 'Попробуйте другие ключевые слова',
+        eacoBanner: "Earth's best AI + RWA + WEB3 coin — Криптовалюта нового поколения, объединяющая ИИ, реальные мировые активы и технологию Web3",
+        eacoOfficial: 'Официальный Сайт', eacoCopyCA: 'Копировать Адрес Контракта',
+        copied: 'Скопировано!', expandHint: 'Нажмите для просмотра деталей',
+        footerLink1: '100 Общих Методов', footerLink2: '100 Способов с eaco', footerLink3: 'Сайт eaco',
+        footerDisclaimer: 'Этот сайт предназначен только для образовательных целей и не является инвестиционной рекомендацией. Инвестиции в криптовалюты связаны с высокими рисками. Полностью поймите риски перед принятием решений.',
+        resultsFound: 'Найдено', resultsUnit: 'методов',
+        cat_general: { all:'Все', mindset:'Мышление', saving:'Сбережения', investing:'Инвестиции', realestate:'Недвижимость', entrepreneurship:'Бизнес', career:'Карьера', education:'Образование', passive:'Пассивный Доход' },
+        cat_eaco: { all:'Все', basics:'Основы', buying:'Покупка', trading:'Трейдинг', community:'Сообщество', defi:'Web3/DeFi', rwa_ai:'RWA/ИИ', strategy:'Стратегия', risk:'Управление Рисками' }
+      }
+    };
+
+    const LANG_INFO = {
+      zh: { flag: '🇨🇳', name: '中文', dir: 'ltr' },
+      en: { flag: '🇬🇧', name: 'English', dir: 'ltr' },
+      es: { flag: '🇪🇸', name: 'Español', dir: 'ltr' },
+      fr: { flag: '🇫🇷', name: 'Français', dir: 'ltr' },
+      ar: { flag: '🇸🇦', name: 'العربية', dir: 'rtl' },
+      ru: { flag: '🇷🇺', name: 'Русский', dir: 'ltr' }
+    };
+
+    const EACO_CA = 'DqfoyZH96RnvZusSp3Cdncjpyp3C74ZmJzGhjmHnDHRH';
+
+    // ===== Init =====
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load saved settings
+      const savedLang = localStorage.getItem('wealth-lang');
+      const savedTheme = localStorage.getItem('wealth-theme-mode');
+      if (savedLang && LANG_INFO[savedLang]) {
+        currentLang = savedLang;
+      }
+      if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('themeIcon').textContent = '🌙';
+      }
+      applyLanguage();
+      renderMethods();
+      setupScrollListeners();
+    });
+
+    // ===== Language =====
+    function toggleLangDropdown() {
+      document.getElementById('langDropdown').classList.toggle('open');
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.lang-switcher')) {
+        document.getElementById('langDropdown').classList.remove('open');
+      }
+    });
+
+    function switchLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('wealth-lang', lang);
+      document.getElementById('langDropdown').classList.remove('open');
+      applyLanguage();
+      renderMethods();
+    }
+
+    function applyLanguage() {
+      const info = LANG_INFO[currentLang];
+      const ui = UI[currentLang];
+
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = info.dir;
+
+      document.getElementById('langFlag').textContent = info.flag;
+      document.getElementById('langName').textContent = info.name;
+
+      document.querySelectorAll('.lang-option').forEach(el => {
+        el.classList.toggle('active', el.dataset.lang === currentLang);
+      });
+
+      document.getElementById('logoText').textContent = ui.logo;
+      document.getElementById('heroBadge').textContent = ui.badge;
+      document.getElementById('heroTitle').textContent = ui.title;
+      document.getElementById('heroSubtitle').textContent = ui.subtitle;
+      document.getElementById('statMethods').textContent = ui.statMethods;
+      document.getElementById('statLanguages').textContent = ui.statLanguages;
+      document.getElementById('statThemes').textContent = ui.statThemes;
+      document.getElementById('tabGeneralTitle').textContent = ui.tabGeneral;
+      document.getElementById('tabGeneralDesc').textContent = ui.tabGeneralDesc;
+      document.getElementById('tabEacoTitle').textContent = ui.tabEaco;
+      document.getElementById('tabEacoDesc').textContent = ui.tabEacoDesc;
+      document.getElementById('searchInput').placeholder = ui.search;
+      document.getElementById('loadingText').textContent = ui.loading;
+      document.getElementById('eacoBannerText').textContent = ui.eacoBanner;
+      document.getElementById('eacoOfficialLink').textContent = ui.eacoOfficial;
+      document.getElementById('eacoCopyCA').textContent = ui.eacoCopyCA;
+      document.getElementById('footerLink1').textContent = ui.footerLink1;
+      document.getElementById('footerLink2').textContent = ui.footerLink2;
+      document.getElementById('footerLink3').textContent = ui.footerLink3;
+      document.getElementById('footerDisclaimer').textContent = ui.footerDisclaimer;
+
+      renderFilterChips();
+    }
+
+    // ===== Theme (dark/light) =====
+    function toggleTheme() {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) {
+        document.documentElement.removeAttribute('data-theme');
+        document.getElementById('themeIcon').textContent = '☀️';
+        localStorage.setItem('wealth-theme-mode', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.getElementById('themeIcon').textContent = '🌙';
+        localStorage.setItem('wealth-theme-mode', 'light');
+      }
+    }
+
+    // ===== Theme Tab (general/eaco) =====
+    function switchTheme(theme) {
+      currentTheme = theme;
+      currentCategory = 'all';
+      expandedCardId = null;
+
+      document.getElementById('tabGeneral').classList.toggle('active', theme === 'general');
+      document.getElementById('tabEaco').classList.toggle('active', theme === 'eaco');
+
+      document.body.classList.toggle('eaco-section', theme === 'eaco');
+      document.getElementById('eacoBanner').style.display = theme === 'eaco' ? 'block' : 'none';
+
+      renderFilterChips();
+      renderMethods();
+    }
+
+    // ===== Filter Chips =====
+    function renderFilterChips() {
+      const ui = UI[currentLang];
+      const catKey = 'cat_' + currentTheme;
+      const cats = ui[catKey];
+      const container = document.getElementById('filterChips');
+      container.innerHTML = '';
+
+      Object.entries(cats).forEach(([key, label]) => {
+        const chip = document.createElement('div');
+        chip.className = 'chip' + (key === currentCategory ? ' active' : '');
+        chip.textContent = label;
+        chip.onclick = function() {
+          currentCategory = key;
+          renderFilterChips();
+          renderMethods();
+        };
+        container.appendChild(chip);
+      });
+    }
+
+    // ===== Search =====
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      expandedCardId = null;
+      renderMethods();
+    }
+
+    // ===== Render Methods =====
+    function renderMethods() {
+      const grid = document.getElementById('methodsGrid');
+      const countEl = document.getElementById('resultsCount');
+      const ui = UI[currentLang];
+
+      if (typeof METHODS_DATA === 'undefined') {
+        grid.innerHTML = '<div class="loading"><div class="loading-spinner"></div><p>' + ui.loading + '</p></div>';
+        return;
+      }
+
+      let methods = METHODS_DATA[currentTheme] || [];
+
+      // Filter by category
+      if (currentCategory !== 'all') {
+        methods = methods.filter(m => m.category === currentCategory);
+      }
+
+      // Filter by search
+      if (searchQuery) {
+        methods = methods.filter(m => {
+          const title = (m.title[currentLang] || m.title.en || '').toLowerCase();
+          const desc = (m.desc[currentLang] || m.desc.en || '').toLowerCase();
+          return title.includes(searchQuery) || desc.includes(searchQuery);
+        });
+      }
+
+      // Results count
+      if (methods.length === 0) {
+        countEl.innerHTML = '';
+        grid.innerHTML = '<div class="no-results"><div class="no-results-icon">🔍</div><p>' + ui.noResults + '</p><p style="font-size:0.8rem;margin-top:0.5rem;">' + ui.noResultsDesc + '</p></div>';
+        return;
+      }
+
+      countEl.innerHTML = ui.resultsFound + ' <strong>' + methods.length + '</strong> ' + ui.resultsUnit;
+
+      grid.innerHTML = methods.map((method, idx) => {
+        const title = method.title[currentLang] || method.title.en || method.title.zh || '';
+        const desc = method.desc[currentLang] || method.desc.en || method.desc.zh || '';
+        const cats = ui['cat_' + currentTheme];
+        const catLabel = cats[method.category] || method.category;
+        const isExpanded = expandedCardId === method.id;
+        const numStr = String(method.id).padStart(3, '0');
+
+        return '<div class="method-card' + (isExpanded ? ' expanded' : '') + '" onclick="toggleCard(' + method.id + ')" style="animation-delay:' + (idx * 0.03) + 's">' +
+          '<div class="method-header">' +
+            '<div class="method-icon">' + (method.icon || '💰') + '</div>' +
+            '<div style="flex:1;">' +
+              '<div class="method-num">No. ' + numStr + '</div>' +
+              '<div class="method-title">' + escapeHtml(title) + '</div>' +
+              '<span class="method-category-tag">' + escapeHtml(catLabel) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="method-desc">' + escapeHtml(desc) + '</div>' +
+          '<div class="method-actions">' +
+            '<button class="method-action-btn" onclick="event.stopPropagation();copyMethod(' + method.id + ', this)">📋 ' + ui.copied.replace('!', '') + '</button>' +
+            '<button class="method-action-btn" onclick="event.stopPropagation();shareMethod(' + method.id + ')">🔗 Share</button>' +
+          '</div>' +
+          '<div class="method-expand-hint">👆 ' + ui.expandHint + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    // ===== Card Toggle =====
+    function toggleCard(id) {
+      expandedCardId = expandedCardId === id ? null : id;
+      renderMethods();
+    }
+
+    // ===== Copy Method =====
+    function copyMethod(id, btn) {
+      const methods = METHODS_DATA[currentTheme] || [];
+      const method = methods.find(m => m.id === id);
+      if (!method) return;
+
+      const title = method.title[currentLang] || method.title.en || '';
+      const desc = method.desc[currentLang] || method.desc.en || '';
+      const text = title + '\n\n' + desc;
+
+      navigator.clipboard.writeText(text).then(() => {
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 2000);
+      });
+    }
+
+    // ===== Share Method =====
+    function shareMethod(id) {
+      const methods = METHODS_DATA[currentTheme] || [];
+      const method = methods.find(m => m.id === id);
+      if (!method) return;
+
+      const title = method.title[currentLang] || method.title.en || '';
+      if (navigator.share) {
+        navigator.share({ title: title, url: window.location.href });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        alert(UI[currentLang].copied);
+      }
+    }
+
+    // ===== Copy CA =====
+    function copyCA() {
+      navigator.clipboard.writeText(EACO_CA).then(() => {
+        showToast(UI[currentLang].copied);
+      });
+    }
+
+    // ===== Toast =====
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--gradient-green);color:#fff;padding:0.7rem 1.5rem;border-radius:100px;font-size:0.85rem;font-weight:600;z-index:9999;box-shadow:var(--shadow);animation:fadeInUp 0.3s ease;';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
+    // ===== Escape HTML =====
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // ===== Scroll =====
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setupScrollListeners() {
+      const btn = document.getElementById('scrollTopBtn');
+      const bar = document.getElementById('progressBar');
+      window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+        if (scrollTop > 300) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+        bar.style.width = progress + '%';
+      });
+    }
+  </script>
+</body>
+</html>
